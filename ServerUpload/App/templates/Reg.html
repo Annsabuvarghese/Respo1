@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <H1>Fill the Registration form</H1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">SUBMIT</button>
+    </form>
+    
+    {% if form.errors %}
+        <ul style="color: blueviolet;">
+            {% for error in field.errors %}
+            <li style="color: brown;">{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if message %}
+        <p style="color: aqua;">{{ message }}</p>
+    {% endif %}
+
+    {% if flag == 1 %}
+    <button type="button"><a href="{% url 'Upload' %}">Upload</a></button>
+    {% endif %}
+</body>
+</html>
